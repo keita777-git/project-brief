@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プロジェクト質問書</title>
+  <meta name="description" content="新しいプロジェクトをAIに依頼する前に、選択式の質問に答えて依頼内容をMarkdownにまとめるツール。">
+  <!-- 自分のPCだけで使うツールなので、検索エンジンには載せない -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="icon.svg" alt="" width="28" height="28">
+        <div>
+          <h1>プロジェクト質問書</h1>
+          <p class="sub">答えを選ぶだけで、AIへの依頼書ができます</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="progress" id="progress" aria-live="polite"></span>
+        <button type="button" class="btn ghost" id="btn-clear">回答をクリア</button>
+      </div>
+    </div>
+    <div class="draft-bar">
+      <label for="draft-select" class="draft-label">下書き</label>
+      <select id="draft-select" class="draft-select" aria-label="下書きを切り替え"></select>
+      <div class="draft-actions">
+        <button type="button" class="btn ghost small" id="btn-new-draft">新規</button>
+        <button type="button" class="btn ghost small" id="btn-dup-draft">複製</button>
+        <button type="button" class="btn ghost small" id="btn-del-draft">削除</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="質問の分類"></nav>
+  </header>
+
+  <main id="panel" class="panel" role="tabpanel"></main>
+
+  <footer class="site-footer">
+    <p>回答はこのブラウザの中にだけ保存されます（外部には送信しません）。</p>
+    <div class="backup-actions">
+      <button type="button" class="btn ghost small" id="btn-export-json">設定・下書きを書き出し (JSON)</button>
+      <button type="button" class="btn ghost small" id="btn-import-json">読み込み (JSON)</button>
+      <input type="file" id="import-json-file" accept=".json,application/json" hidden>
+      <span id="backup-toast" class="toast" aria-live="polite"></span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
